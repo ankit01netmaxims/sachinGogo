@@ -1,0 +1,114 @@
+import time
+from appium import webdriver
+from appium.webdriver.common.appiumby import AppiumBy
+from appium.options.android import UiAutomator2Options
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+# --- Appium Desired Capabilities ---
+options = UiAutomator2Options()
+options.platform_name = "Android"
+options.device_name = "Android Device"
+options.udid = "RZCW10QCYCJ"  # Your device ID
+options.app_package = "com.gogotaxi.gogodriver"
+options.automation_name = "UiAutomator2"
+options.new_command_timeout = 360
+options.no_reset = True
+options.app_activity = ".MainActivity"  # Update if needed
+
+# --- Create Driver Session ---
+driver = webdriver.Remote("http://127.0.0.1:4723", options=options)
+wait = WebDriverWait(driver, 20)
+
+# Wait for phone number input field and enter number
+phone_number = wait.until(
+    EC.presence_of_element_located(
+        (AppiumBy.XPATH, "//android.widget.EditText[@content-desc='Phone Number input']")
+    )
+)
+phone_number.send_keys("1414141410")  # Replace with your actual test number
+
+time.sleep(3)
+
+send_otp = wait.until(EC.presence_of_element_located((AppiumBy.XPATH, "//android.widget.TextView[@text='Send OTP']")))
+send_otp.click()
+
+time.sleep(5)
+
+full_name = wait.until(
+    EC.presence_of_element_located(
+        (AppiumBy.XPATH, "//android.widget.EditText[@text='Full Name']")
+    )
+)
+full_name.send_keys("Test Driver")
+
+email_id = wait.until(
+    EC.presence_of_element_located(
+        (AppiumBy.XPATH, "//android.widget.EditText[@text='Email ID']")
+    )
+)
+email_id.send_keys("test@examples.com")
+
+gender_dropdown = wait.until(
+    EC.presence_of_element_located(
+        (AppiumBy.XPATH, "//android.view.ViewGroup[@content-desc='Gender']/android.widget.ImageView")
+    )
+)
+gender_dropdown.click()
+
+time.sleep(2)
+
+male_option = wait.until(
+    EC.presence_of_element_located(
+        (AppiumBy.XPATH, "//android.widget.TextView[@text='Male']")
+    )
+)
+male_option.click()
+
+time.sleep(2)
+
+check_box = wait.until(
+    EC.presence_of_element_located(
+        (AppiumBy.XPATH, "//android.widget.CheckBox")
+    )
+)
+check_box.click()
+
+
+Next_button = wait.until(
+    EC.presence_of_element_located(
+        (AppiumBy.XPATH, "//android.widget.TextView[@text='Next']")
+    )
+)
+Next_button.click()
+
+
+city_dropdown = wait.until(
+    EC.presence_of_element_located(
+        (AppiumBy.XPATH, "//android.view.ViewGroup[@content-desc='City']/android.widget.ImageView")
+    )
+)
+city_dropdown.click()
+
+city_select = wait.until(
+    EC.presence_of_element_located(
+        (AppiumBy.XPATH, "//android.widget.TextView[@text='Kigali']")
+    )
+)
+city_select.click()
+
+car_option = wait.until(
+    EC.presence_of_element_located( 
+        (AppiumBy.XPATH, "//android.view.ViewGroup[@content-desc='CAR, You have a car you wish to drive or employ others to drive']")
+    )
+)   
+car_option.click()
+time.sleep(2)
+
+
+next = wait.until(
+    EC.presence_of_element_located(
+        (AppiumBy.XPATH, "//android.widget.TextView[@text='Next']")
+    )
+)
+next.click()
